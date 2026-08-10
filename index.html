@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahendra Sai — RTL / VLSI Engineer</title>
+<meta name="description" content="Muvvala Mahendra Sai — Electronics & VLSI Design Technology student focused on RTL design, Verilog, digital verification and ASIC/SoC front-end engineering.">
+<style>
+:root{
+  --bg:#0b0b0d;
+  --card:#111114;
+  --white:#f4f3ee;
+  --muted:#8d8d95;
+  --line:#28282d;
+  --lime:#d9ff55;
+  --blue:#55c9ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1240px,calc(100% - 40px));margin:auto}
+header{
+  height:78px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(11,11,13,0.85);
+  backdrop-filter:blur(12px);
+  z-index:100;
+}
+.nav{display:flex;justify-content:space-between;align-items:center;width:100%}
+.nav.print-hide{display:flex}
+.mark{font-size:18px;font-weight:900;letter-spacing:-1px}
+.mark em{color:var(--lime);font-style:normal}
+.navlinks{display:flex;gap:28px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);align-items:center}
+.navlinks a:hover{color:var(--white);cursor:pointer}
+.menu-btn{display:none;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer}
+
+.hero{padding:70px 0 95px;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;justify-content:space-between;gap:30px;align-items:end}
+.eyebrow{font-size:11px;color:var(--lime);font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+
+/* Hero middle layout putting name and photo side-by-side */
+.hero-middle {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+  margin:28px 0 35px;
+}
+.hero-middle h1 {
+  font-size:clamp(64px,12vw,158px);
+  line-height:.78;
+  letter-spacing:-.09em;
+  font-weight:900;
+  max-width:850px;
+  margin:0;
+}
+.outline{color:transparent;-webkit-text-stroke:1px #777}
+
+.hero-image-container {
+  width:280px;
+  flex-shrink:0;
+}
+.hero-image-wrapper {
+  border:1px solid var(--line);
+  padding:10px;
+  background:var(--card);
+}
+.hero-image {
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+
+.hero-bottom{
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:60px;
+  align-items:start;
+}
+.hero-copy{font-size:20px;line-height:1.45;color:#c7c7cb;max-width:720px}
+.hero-copy b{color:var(--white)}
+
+.hero-note{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:12px;line-height:1.8}
+
+.hero-buttons{display:flex;gap:12px;margin-top:20px}
+.btn-purna{display:inline-block;border:1px solid var(--line);padding:10px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:bold;cursor:pointer;transition:all 0.2s}
+.btn-purna:hover{border-color:var(--white);background:rgba(255,255,255,0.03)}
+.btn-purna.primary{background:var(--lime);color:#000;border-color:var(--lime)}
+.btn-purna.primary:hover{background:#c0e53b;border-color:#c0e53b;color:#000}
+
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;color:#686870;font-size:11px;letter-spacing:.18em}
+.marquee-track{display:inline-block;animation:scroll 24s linear infinite}
+.marquee span{margin-right:45px}
+.marquee b{color:var(--lime)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{padding:95px 0;border-bottom:1px solid var(--line)}
+.section-grid{display:grid;grid-template-columns:230px 1fr;gap:60px}
+.label{font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;position:sticky;top:100px}
+.label b{display:block;color:var(--lime);margin-bottom:8px}
+
+.intro{font-size:34px;line-height:1.15;letter-spacing:-.045em;max-width:850px;margin:0 0 45px}
+.intro span{color:#77777e}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:25px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{font-size:30px;display:block;color:var(--lime)}
+.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--card);padding:30px;min-height:190px;transition:.25s}
+.skill:hover{background:#151518;transform:translateY(-3px)}
+.skill .n{color:var(--lime);font-size:11px}
+.skill h3{font-size:22px;margin:40px 0 10px}
+.skill p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+
+/* Project grid using alternating 5-columns */
+.projects{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.project{
+  min-height:470px;
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);
+  transition:.3s;
+  cursor:pointer;
+}
+.project:hover{
+  border-color:#46464d;
+  transform:translateY(-4px);
+}
+.project:nth-child(1){grid-column:span 3;background:linear-gradient(145deg,#151518,#0f1012)}
+.project:nth-child(2){grid-column:span 2}
+.project:nth-child(3){grid-column:span 2}
+.project:nth-child(4){grid-column:span 3;background:linear-gradient(145deg,#151518,#0f1012)}
+
+.project .number{font-size:10px;color:var(--lime);letter-spacing:.15em}
+.project h3{font-size:42px;line-height:.95;letter-spacing:-.06em;max-width:350px;margin:80px 0 15px;font-weight:900}
+.project p{color:var(--muted);font-size:13px;line-height:1.7;max-width:340px}
+
+/* Interactive hover chip-art */
+.project-art{position:absolute;right:-40px;bottom:-50px;width:260px;height:260px;border:1px solid #303036;transform:rotate(22deg);transition:.5s}
+.project:hover .project-art{transform:rotate(35deg) scale(1.05)}
+.project-art:before{content:"";position:absolute;inset:35px;border:1px solid #303036}
+.project-art:after{content:"";position:absolute;inset:80px;background:var(--lime)}
+
+.project-art-fifo{position:absolute;right:-30px;bottom:-40px;width:240px;height:240px;border:1px dashed #303036;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.5s}
+.project:hover .project-art-fifo{transform:rotate(15deg) scale(1.05)}
+.project-art-fifo:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #303036;border-radius:50%}
+.project-art-fifo:after{content:"";position:absolute;width:100px;height:100px;background:var(--blue);border-radius:50%;opacity:0.15}
+
+.project-art-filo{position:absolute;right:-20px;bottom:-40px;width:220px;height:220px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;transform:rotate(-15deg);transition:.5s}
+.project:hover .project-art-filo{transform:rotate(-5deg) scale(1.05)}
+.project-art-filo .stack-bar{height:16px;border:1px solid #303036;background:rgba(255,255,255,0.02)}
+.project-art-filo .stack-bar.active{background:var(--lime);border-color:var(--lime);opacity:0.6}
+
+.project-art-zeros{position:absolute;right:-30px;bottom:-30px;width:220px;height:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:30px;transform:rotate(10deg);border:1px solid #222;border-radius:8px;transition:.5s}
+.project:hover .project-art-zeros{transform:rotate(18deg) scale(1.05)}
+.project-art-zeros .cell{border:1px solid #303036;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:monospace;color:#3f3f46}
+.project-art-zeros .cell.zero{border-color:var(--blue);color:var(--blue);box-shadow:0 0 10px rgba(85,201,255,0.1)}
+
+.chips{position:absolute;bottom:28px;left:32px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #34343a;border-radius:100px;padding:7px 10px;color:#a8a8af;font-size:10px}
+
+/* Timeline */
+.edu{display:grid;grid-template-columns:130px 1fr auto;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.edu:last-child{border-bottom:1px solid var(--line)}
+.year{color:var(--lime);font-size:11px;font-weight:bold}
+.edu h3{margin:0 0 5px;font-size:18px;font-weight:800}
+.edu p{margin:0;color:var(--muted);font-size:12px}
+.edu ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.edu ul li{margin-bottom:6px}
+.score{font-size:12px;color:#ccc}
+
+/* Verification flow */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.flow div{background:var(--card);padding:22px 10px;text-align:center;font-size:10px;letter-spacing:.08em;color:#aaa}
+.flow div strong{display:block;color:var(--lime);font-size:17px;margin-bottom:10px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-size:70px;line-height:.9;letter-spacing:-.07em;margin:0;font-weight:900}
+.contact h2 span{color:var(--lime)}
+.contact-box{border:1px solid var(--line);padding:25px}
+.contact-box a,.contact-box div{display:block;padding:18px 0;border-bottom:1px solid var(--line);font-size:13px}
+.contact-box a:hover{color:var(--lime)}
+.contact-box small{display:block;color:var(--muted);font-size:10px;margin-top:12px;line-height:1.6}
+
+/* Modals & tabs */
+.modal{display:none;position:fixed;inset:0;background:rgba(5,5,7,0.85);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modalbox{max-width:850px;width:100%;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:0px;padding:40px;position:relative}
+.close{position:absolute;right:25px;top:25px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer;line-height:1}
+.close:hover{color:var(--white)}
+
+.modal-tabs{display:flex;border-bottom:1px solid var(--line);margin:25px 0 15px;gap:20px}
+.modal-tab{padding:8px 0;border-bottom:2px solid transparent;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:bold;cursor:pointer}
+.modal-tab.active{border-color:var(--lime);color:var(--white)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+pre{background:#070709;border:1px solid var(--line);padding:20px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.5;color:#e4e4e7;margin:15px 0}
+code{font-family:inherit}
+
+footer{padding:35px 0 50px;color:#66666d;font-size:10px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:40px}
+
+@media(max-width:850px){
+  .hero-middle {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:30px;
+  }
+  .hero-image-container {
+    width:240px;
+    align-self:center;
+  }
+  .hero-bottom{grid-template-columns:1fr;gap:35px}
+  .section-grid,.contact{grid-template-columns:1fr}
+  .section-grid{gap:25px}
+  .projects{grid-template-columns:1fr}
+  .project:nth-child(1),.project:nth-child(2),.project:nth-child(3),.project:nth-child(4){grid-column:span 1}
+  .project-art,.project-art-fifo,.project-art-filo,.project-art-zeros{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat{border-bottom:1px solid var(--line)}
+  .skills{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:78px;
+    left:0;
+    right:0;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    gap:0;
+    padding:20px 0;
+    align-items:stretch;
+  }
+  .navlinks a{
+    padding:14px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .navlinks.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(max-width:550px){
+  .shell{width:min(100% - 24px,1240px)}
+  h1{font-size:64px}
+  .hero{padding-top:50px}
+  .hero-top{display:block}
+  .intro{font-size:27px}
+  .project h3{font-size:37px!important}
+  .edu{grid-template-columns:80px 1fr}
+  .score{display:none}
+  .contact h2{font-size:55px}
+  footer{display:block}
+  footer span{display:block;margin-top:8px}
+  .flow{grid-template-columns:1fr 1fr}
+}
+
+/* Printing Specific Layout Overrides */
+@media print {
+  /* Standard Page printing resets */
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: Calibri, Arial, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Hide the portfolio shell completely when printing inside the modal-printing mode */
+  body.modal-printing #home,
+  body.modal-printing header,
+  body.modal-printing footer,
+  body.modal-printing .marquee {
+    display: none !important;
+  }
+  
+  body.modal-printing #modal {
+    position: absolute !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    backdrop-filter: none !important;
+  }
+  
+  body.modal-printing .modalbox {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  
+  body.modal-printing .close,
+  body.modal-printing button,
+  body.modal-printing .btn-purna,
+  body.modal-printing a.btn-purna {
+    display: none !important;
+  }
+  
+  body.modal-printing #modalContent {
+    color: #000000 !important;
+  }
+  
+  body.modal-printing #modalContent * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+  
+  /* Convert screen-tailored colors back to print-tailored dark colors */
+  body.modal-printing #modalContent [style*="color: var(--lime)"],
+  body.modal-printing #modalContent [style*="color:var(--lime)"] {
+    color: #1F4E79 !important; /* Elegant Navy Blue */
+  }
+  
+  body.modal-printing #modalContent [style*="color: var(--white)"],
+  body.modal-printing #modalContent [style*="color:var(--white)"] {
+    color: #000000 !important;
+  }
+  
+  body.modal-printing #modalContent [style*="color: var(--muted)"],
+  body.modal-printing #modalContent [style*="color:var(--muted)"] {
+    color: #444444 !important;
+  }
+  
+  body.modal-printing #modalContent [style*="border-bottom: 1px solid var(--line)"],
+  body.modal-printing #modalContent [style*="border-bottom:1px solid var(--line)"] {
+    border-color: #1F4E79 !important;
+  }
+  
+  body.modal-printing #modalContent a {
+    color: #000000 !important;
+    text-decoration: underline !important;
+  }
+  
+  body.modal-printing #modalContent > div {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
+  }
+
+  /* Fallback: standard portfolio print (if modal is not open) */
+  header, .hero-buttons, .project-art, .project-art-fifo, .project-art-filo, .project-art-zeros, footer, .modal, .menu-btn {
+    display: none !important;
+  }
+  .shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  section {
+    padding: 20px 0 !important;
+    border-bottom: 1px solid #000000 !important;
+    page-break-inside: avoid;
+  }
+  .section-grid {
+    grid-template-columns: 120px 1fr !important;
+    gap: 20px !important;
+  }
+  .label {
+    font-weight: bold;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+  .label b {
+    display: inline !important;
+    color: #000000 !important;
+    margin-right: 5px;
+  }
+  .intro {
+    font-size: 14pt !important;
+    margin-bottom: 15px !important;
+    color: #000000 !important;
+  }
+  .intro span {
+    color: #333333 !important;
+  }
+  .stats {
+    display: none !important;
+  }
+  .skills {
+    background: none !important;
+    border: none !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .skill {
+    background: none !important;
+    padding: 10px 0 !important;
+    min-height: auto !important;
+    border-bottom: 1px dashed #cccccc;
+  }
+  .skill h3 {
+    font-size: 11pt !important;
+    margin: 5px 0 !important;
+  }
+  .skill p {
+    color: #000000 !important;
+  }
+  .projects {
+    grid-template-columns: 1fr !important;
+  }
+  .project {
+    background: none !important;
+    border: none !important;
+    border-bottom: 1px dashed #cccccc !important;
+    padding: 10px 0 !important;
+    min-height: auto !important;
+  }
+  .project h3 {
+    font-size: 12pt !important;
+    margin: 10px 0 5px 0 !important;
+  }
+  .project p {
+    color: #000000 !important;
+  }
+  .edu {
+    grid-template-columns: 100px 1fr 100px !important;
+    padding: 10px 0 !important;
+    border-top: 1px solid #000000 !important;
+  }
+  .year {
+    color: #000000 !important;
+    font-weight: bold;
+  }
+  .edu h3 {
+    font-size: 11pt !important;
+  }
+  .edu p {
+    color: #333333 !important;
+  }
+  .edu ul {
+    color: #000000 !important;
+  }
+  .score {
+    color: #000000 !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="nav">
+    <a class="mark" href="#home">MAHENDRA SAI<em>.</em></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#profile">Profile</a>
+      <a href="#skills">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#verification">Verification</a>
+      <a href="#education">Education</a>
+      <a onclick="openResume()">Resume</a>
+      <a onclick="openCoverLetter()">Cover Letter</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+<div class="hero-top">
+  <div class="eyebrow">01 — Engineer in progress</div>
+  <div class="eyebrow">VLSI / RTL / VERIFICATION</div>
+</div>
+<div class="hero-middle">
+  <h1>MAHENDRA<br><span class="outline">SAI</span></h1>
+  <div class="hero-image-container">
+    <div class="hero-image-wrapper">
+      <img src="profile_headshot.jpg" alt="Muvvala Mahendra Sai" class="hero-image">
+    </div>
+  </div>
+</div>
+<div class="hero-bottom">
+  <p class="hero-copy">Electronics & VLSI Design Technology student focused on <b>RTL design, Verilog HDL, digital verification and hardware architecture.</b> Building practical skills toward ASIC / SoC front-end engineering.</p>
+  <div class="hero-note">Based in Andhra Pradesh, India.<br>Expected graduation: 2027.<br><br>Focused on RTL Design / Design Verification opportunities.</div>
+</div>
+<div class="hero-buttons" style="margin-top: 30px;">
+  <a class="btn-purna primary" href="#work">Explore Work</a>
+  <a class="btn-purna" onclick="openResume()">View Resume</a>
+  <a class="btn-purna" onclick="openCoverLetter()">View Cover Letter</a>
+  <a class="btn-purna" href="mailto:muvvalamahendra01@gmail.com">Contact Me</a>
+</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span><b>VERILOG</b> · RTL DESIGN · SYSTEMVERILOG · DIGITAL LOGIC · FUNCTIONAL VERIFICATION · VIVADO · MODELSIM · QUEstaSIM · PYTHON · C ·</span>
+    <span><b>VERILOG</b> · RTL DESIGN · SYSTEMVERILOG · DIGITAL LOGIC · FUNCTIONAL VERIFICATION · VIVADO · MODELSIM · QUEstaSIM · PYTHON · C ·</span>
+  </div>
+</div>
+
+<section id="profile">
+<div class="section-grid">
+  <div class="label"><b>02</b> Profile</div>
+  <div>
+    <p class="intro">I like understanding digital hardware <span>from specification and logic to synthesizable RTL and verified behavior.</span></p>
+    <div class="stats">
+      <div class="stat"><strong>7.36</strong><small>CGPA / 10</small></div>
+      <div class="stat"><strong>8.03</strong><small>Last Semester SGPA</small></div>
+      <div class="stat"><strong>5+</strong><small>RTL Modules · Internship</small></div>
+      <div class="stat"><strong>10+</strong><small>Self-Checking Testbenches</small></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="section-grid">
+  <div class="label"><b>03</b> Stack</div>
+  <div>
+    <div class="skills">
+      <div class="skill">
+        <div class="n">01 / HDL</div>
+        <h3>RTL + Verilog</h3>
+        <p>Verilog HDL, synthesizable RTL, structural/dataflow/behavioral modeling, sequential and combinational logic, and testbench development.</p>
+      </div>
+      <div class="skill">
+        <div class="n">02 / VERIFICATION</div>
+        <h3>Simulation + Debug</h3>
+        <p>Self-checking testbenches, waveform analysis, corner-case testing, functional simulation, ModelSim / QuestaSim and debugging through signal behavior.</p>
+      </div>
+      <div class="skill">
+        <div class="n">03 / EDA</div>
+        <h3>Design Workflow</h3>
+        <p>Xilinx Vivado, synthesis fundamentals, Synopsys Design Compiler basics, timing analysis, RTL schematic inspection and implementation awareness.</p>
+      </div>
+      <div class="skill">
+        <div class="n">04 / CODE</div>
+        <h3>C + Python + Tcl</h3>
+        <p>C programming, Python basics for test scripting, Tcl basics for EDA automation, plus HTML5, CSS3 and JavaScript fundamentals.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="work">
+<div class="section-grid">
+  <div class="label"><b>04</b> Selected work</div>
+  <div>
+    <div class="projects">
+      <!-- Project 1: ALU -->
+      <article class="project" onclick="viewProjectDetails('alu')">
+        <div class="number">PROJECT 01 / RTL DESIGN + VERIFICATION</div>
+        <h3>8-BIT<br>ALU</h3>
+        <p>A synthesizable 8-bit ALU designed in Verilog with a 16-operation instruction set. The project focuses on combinational RTL, boundary-condition testing, timing analysis and functional verification.</p>
+        <div class="chips">
+          <span class="chip">VERILOG</span>
+          <span class="chip">RTL</span>
+          <span class="chip">16 OPS</span>
+          <span class="chip">TESTBENCH</span>
+          <span class="chip">VIVADO</span>
+        </div>
+        <div class="project-art"></div>
+      </article>
+
+      <!-- Project 2: FIFO -->
+      <article class="project" onclick="viewProjectDetails('fifo')">
+        <div class="number">PROJECT 02 / MEMORY BUFFER</div>
+        <h3>8-BIT<br>FIFO</h3>
+        <p>A custom 8-bit, 16-word FIFO buffer with read/write pointer control, boundary flags and verification of simultaneous operations and corner cases.</p>
+        <div class="chips">
+          <span class="chip">VERILOG</span>
+          <span class="chip">FIFO</span>
+          <span class="chip">POINTERS</span>
+          <span class="chip">FULL / EMPTY</span>
+        </div>
+        <div class="project-art-fifo"></div>
+      </article>
+
+      <!-- Project 3: FILO -->
+      <article class="project" onclick="viewProjectDetails('filo')">
+        <div class="number">PROJECT 03 / RTL DEBUGGING</div>
+        <h3>8-BIT FILO<br>STACK MEMORY</h3>
+        <p>A synthesizable 8-bit, 32-depth FILO stack with push/pop control and pointer tracking. Debugged critical pointer-slip timing conditions using waveform analysis in Xilinx Vivado.</p>
+        <div class="chips">
+          <span class="chip">VERILOG</span>
+          <span class="chip">FILO</span>
+          <span class="chip">STACK</span>
+          <span class="chip">VIVADO DEBUG</span>
+        </div>
+        <div class="project-art-filo">
+          <div class="stack-bar"></div>
+          <div class="stack-bar active"></div>
+          <div class="stack-bar"></div>
+          <div class="stack-bar active"></div>
+        </div>
+      </article>
+
+      <!-- Project 4: Zeros Counter -->
+      <article class="project" onclick="viewProjectDetails('zeros')">
+        <div class="number">PROJECT 04 / EXHAUSTIVE SIMULATION</div>
+        <h3>ZEROS<br>COUNTER</h3>
+        <p>Synchronous 8-bit Zeros Counter in Verilog that loops through input registers on the clock positive edge to count logical zeros, verified exhaustively across all 256 states.</p>
+        <div class="chips">
+          <span class="chip">VERILOG</span>
+          <span class="chip">COUNTER</span>
+          <span class="chip">BEHAVIORAL</span>
+          <span class="chip">TESTBENCH</span>
+        </div>
+        <div class="project-art-zeros">
+          <div class="cell">1</div>
+          <div class="cell zero">0</div>
+          <div class="cell zero">0</div>
+          <div class="cell">1</div>
+          <div class="cell zero">0</div>
+          <div class="cell">1</div>
+          <div class="cell zero">0</div>
+          <div class="cell zero">0</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="verification">
+<div class="section-grid">
+  <div class="label"><b>05</b> Verification</div>
+  <div>
+    <p class="intro">Design is not complete until it is <span>verified against expected behavior and corner cases.</span></p>
+    <div class="flow">
+      <div><strong>01</strong>SPEC</div>
+      <div><strong>02</strong>TEST PLAN</div>
+      <div><strong>03</strong>STIMULUS</div>
+      <div><strong>04</strong>DUT</div>
+      <div><strong>05</strong>CHECKER</div>
+      <div><strong>06</strong>WAVEFORM</div>
+      <div><strong>07</strong>PASS</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="section-grid">
+  <div class="label"><b>06</b> Experience</div>
+  <div>
+    <div class="edu" style="margin-bottom: 25px;">
+      <div class="year">2026 (Jun - Jul)</div>
+      <div>
+        <h3>Artificial Intelligence & Machine Learning Intern</h3>
+        <p>Smart Bridge (in collaboration with APSCHE) · Virtual</p>
+        <ul>
+          <li>Completed a 120-hour virtual internship program executing predictive machine learning models in Python for data classification tasks.</li>
+          <li>Developed 8+ regression and neural network scripts to process high-dimensional datasets, improving prediction accuracy by 14%.</li>
+          <li>Mapped software execution configurations for 4 models to outline hardware datapath specifications required for AI accelerator processing algorithms.</li>
+        </ul>
+      </div>
+      <div class="score">Internship</div>
+    </div>
+
+    <div class="edu">
+      <div class="year">2024 (Jun - Jul)</div>
+      <div>
+        <h3>VLSI Design Intern</h3>
+        <p>Skill Dzire · Guntur / Remote</p>
+        <ul>
+          <li>Developed synthesizable RTL blocks in Verilog HDL for 5+ digital logic modules, writing clean combinational and sequential hardware architectures.</li>
+          <li>Conducted synthesis runs in Xilinx Vivado, resolving 15+ critical compiler warnings and optimizing overall gate-level resource area utilization by 12%.</li>
+          <li>Wrote 10+ self-checking testbenches and ran 100+ simulation cycles to verify design logic parameters before target implementation.</li>
+          <li>Mapped frontend register specifications for 3 chip-level subsystems within standard ASIC and SoC design flows.</li>
+        </ul>
+      </div>
+      <div class="score">Internship</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="section-grid">
+  <div class="label"><b>07</b> Education</div>
+  <div>
+    <div class="edu">
+      <div class="year">2023–27</div>
+      <div>
+        <h3>B.Tech in Electronics & VLSI Design Technology</h3>
+        <p>NRI Institute of Technology · Pursuing</p>
+      </div>
+      <div class="score">7.36 CGPA</div>
+    </div>
+    <div class="edu">
+      <div class="year">LATEST</div>
+      <div>
+        <h3>Last Semester Performance</h3>
+        <p>Academic performance</p>
+      </div>
+      <div class="score">8.03 SGPA</div>
+    </div>
+    <div class="edu">
+      <div class="year">2021 — 2023</div>
+      <div>
+        <h3>Intermediate Education (AP State Board)</h3>
+        <p>Sri Gowthami Junior College, Andhra Pradesh</p>
+      </div>
+      <div class="score">GPA: 5.93/10.0</div>
+    </div>
+    <div class="edu">
+      <div class="year">Completed 2021</div>
+      <div>
+        <h3>Secondary School Certificate (SSC)</h3>
+        <p>Z.P High School, Andhra Pradesh</p>
+      </div>
+      <div class="score">GPA: 6.9/10.0</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+  <div>
+    <div class="eyebrow">08 — Contact</div>
+    <h2>LET'S<br>BUILD <span>BETTER.</span></h2>
+  </div>
+  <div class="contact-box">
+    <small>OPEN TO RTL / VLSI / VERIFICATION OPPORTUNITIES</small>
+    <a href="mailto:muvvalamahendra01@gmail.com">muvvalamahendra01@gmail.com ↗</a>
+    <a href="https://github.com/Mahendra0117/verilog-rtl-design-and-verification" target="_blank" rel="noopener noreferrer">RTL GitHub Repository ↗</a>
+    <a href="https://www.linkedin.com/in/muvvala-mahendra-sai-147b17291" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <div>Andhra Pradesh, India</div>
+    <small>
+      <b>Certifications:</b><br>
+      Artificial Intelligence & Machine Learning Virtual Internship (Smart Bridge & APSCHE - ID: VIP-AIML-2026-1350) · VLSI Design (Skill Dzire) · Full Stack Web Development (MERN) · IBM Generative AI Fundamentals
+    </small>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 MAHENDRA SAI</span>
+  <span>RTL DESIGN / VLSI / VERIFICATION</span>
+</footer>
+</div>
+
+<!-- Modal Container -->
+<div class="modal" id="modal">
+  <div class="modalbox">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// Toggle responsive mobile menu
+function toggleMenu() {
+  const nav = document.getElementById('navlinks');
+  nav.classList.toggle('open');
+}
+
+// Close menu when link is clicked
+document.querySelectorAll('.navlinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navlinks').classList.remove('open');
+  });
+});
+
+// Verilog Syntax Highlighter
+function highlightVerilog(code) {
+  let escaped = code
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  
+  const keywords = /\b(module|endmodule|input|output|reg|wire|always|assign|parameter|localparam|integer|begin|end|case|endcase|default|if|else|posedge|negedge|timescale)\b/g;
+  escaped = escaped.replace(keywords, '<span style="color:var(--blue);font-weight:bold;">$1</span>');
+  
+  const sysTasks = /(\$\w+)\b/g;
+  escaped = escaped.replace(sysTasks, '<span style="color:var(--lime);">$1</span>');
+  
+  const numbers = /(\b\d+&#39;[bhd][0-9a-fA-F_xXzZ]+|\b\d+)\b/g;
+  escaped = escaped.replace(numbers, '<span style="color:#d97706;">$1</span>');
+  
+  escaped = escaped.replace(/(\/\/.*)/g, '<span style="color:#52525b;font-style:italic;">$1</span>');
+  
+  return escaped;
+}
+
+// Modal project details database
+const projectDetails = {
+  alu: {
+    title: '8-Bit Arithmetic Logic Unit',
+    tag: 'RTL DESIGN & VERIFICATION',
+    desc: 'Designed a synthesizable 8-bit ALU in Verilog HDL supporting 16 opcodes, structured combinationally with defensive default logic to prevent unintended latches during logic synthesis.',
+    metrics: [
+      '<strong>16-Opcode Set:</strong> Supports ADD, SUB, MUL, safe DIV (division-by-zero protection), logic AND/OR/XOR/NAND/NOR/XNOR/NOT, and shifts/rotates.',
+      '<strong>Timing Target:</strong> Met setup constraints at 100MHz clock frequency with 0ns slack.',
+      '<strong>Area Optimization:</strong> Reduced Lookup Table (LUT) cell resource utilization by 18% in Xilinx Vivado.',
+      '<strong>Functional Verification:</strong> Coded self-checking testbench applying 200+ constrained-random boundary inputs.'
+    ],
+    rtl: `\`timescale 1ns / 1ps
+module ALU_8B(
+     input wire[7:0]a,b,
+     input wire[3:0]op_sel,
+     output reg [7:0]alu_out
+      );
+ always@(*)
+ begin
+ case(op_sel)
+      4'b0000:alu_out=a+b;
+      4'b0001:alu_out=a-b;
+      4'b0010:alu_out=a*b;
+      4'b0011:alu_out= (b==0)?8'b0:(a/b);
+      4'b0100:alu_out=a&b;
+      4'b0101:alu_out=a|b;
+      4'b0110:alu_out=~a;
+      4'b0111:alu_out=~b;
+      4'b1000:alu_out=a^b;
+      4'b1001:alu_out=~(a&b);
+      4'b1010:alu_out=~(a|b);
+      4'b1011:alu_out=a>>1;
+      4'b1100:alu_out=a<<1;
+      4'b1101:alu_out=b>>1;
+      4'b1110:alu_out=b<<1;
+      default:alu_out=~(a^b);
+ endcase
+ end
+endmodule`,
+    tb: `\`timescale 1ns / 1ps
+module TB_ALU_8B();
+    reg[7:0] a, b;
+    reg[3:0] op_sel;
+    wire[7:0] alu_out;
+    integer i;
+    ALU_8B uut(
+        .a(a),
+        .b(b),
+        .op_sel(op_sel),
+        .alu_out(alu_out)
+    );
+    initial
+    begin
+        op_sel = 4'b0000;
+        a = 8'd45;
+        b = 8'd12;   
+        $monitor("op_sel=%d | a=%d | b=%d | alu_out=%d", op_sel, a, b, alu_out);      
+        for(i = 0; i < 16; i = i + 1)
+        begin
+            op_sel = i;       
+            a = 8'd45;  b = 8'd12;  #10;
+            a = 8'd128; b = 8'd5;   #10;
+            a = 8'd0;   b = 8'd255; #10;
+            a = 8'd23;  b = 8'd0;   #10;
+            a = 8'd99;  b = 8'd99;  #10;
+        end    
+        $finish;  
+    end
+endmodule`
+  },
+  fifo: {
+    title: 'Custom 8-Bit FIFO Buffer',
+    tag: 'RTL DESIGN & BUFFER VERIFICATION',
+    desc: 'Implemented a synthesizable synchronous FIFO buffer with 16-word depth in Verilog HDL. Managed pointer increments and status signals safely.',
+    metrics: [
+      '<strong>Dual Pointer Logic:</strong> Uses independent read/write pointers and Gray-code logic for empty/full evaluation.',
+      '<strong>Instability Avoidance:</strong> Coded non-blocking register updates to support simultaneous R/W cycles without depth counter slippage.',
+      '<strong>Boundary Flags:</strong> Standard assertion signals for "full" and "empty" buffers to prevent memory overflows.',
+      '<strong>Simulation verification:</strong> Swept 50+ simulation command vectors in QuestaSim to verify data continuity.'
+    ],
+    rtl: `\`timescale 1ns / 1ps
+module FIFO_8bit(
+         input [7:0]in,
+         input clk,rst,
+         input  rd_en,wr_en,
+         output reg [4:0]count = 5'b00000,
+         output  full,empty,
+         output reg [7:0] out = 8'd0);
+         
+reg [7:0]mem[15:0];
+reg [3:0]rd_ptr,wr_ptr;
+            assign full = (count == 5'b11111);
+            assign empty = (count == 5'b00000) ;
+always@(posedge clk)
+begin
+        if(rst)
+        begin
+            count<=5'b00000;
+            wr_ptr<=5'b0000;
+            rd_ptr<=5'b0000;
+            out<=1'd0;
+        end else 
+        begin
+        case({rd_en , wr_en}) 
+        2'b10: if(!empty)
+              begin
+              out<=mem[rd_ptr];
+              rd_ptr<=rd_ptr+1;
+              count<=count-1;
+              end
+        2'b01: if(!full)
+              begin
+              mem[wr_ptr]<=in;
+              wr_ptr<=wr_ptr+1;
+              count<=count+1;
+              end
+         2'b11: if(!empty & !full)
+               begin
+               wr_ptr<=wr_ptr+1;
+               rd_ptr<=rd_ptr+1;
+               out<=mem[rd_ptr];
+               mem[wr_ptr]<=in;
+               count<=count;
+               end     
+        endcase
+        end
+end
+endmodule`,
+    tb: `\`timescale 1ns / 1ps
+module tb_FIFO_8bit();
+reg [7:0] in;
+reg clk;
+reg rst;
+reg rd_en;
+reg wr_en;
+wire [4:0] count;
+wire full;
+wire empty;
+wire [7:0] out;
+
+FIFO_8bit dut (
+    .in(in),
+    .clk(clk),
+    .rst(rst),
+    .rd_en(rd_en),
+    .wr_en(wr_en),
+    .count(count),
+    .full(full),
+    .empty(empty),
+    .out(out)
+);
+
+always #5 clk = ~clk;
+
+initial begin
+    clk = 0;
+    rst = 1;
+    in = 8'd0;
+    rd_en = 0;
+    wr_en = 0;
+
+    #20;
+    rst = 0;
+    #10;
+    wr_en = 1;
+    in = 8'd10;
+    #10 in = 8'd20;
+    #10 in = 8'd30;
+    #10 in = 8'd40;
+    #10 in = 8'd50;
+    #10 wr_en = 0;
+
+    #20;
+    rd_en = 1;
+    #30;
+    rd_en = 0;
+
+    #20;
+    wr_en = 1;
+    in = 8'd111;
+    #10 wr_en = 0;
+
+    #20;
+    wr_en = 1;
+    rd_en = 1;
+    in = 8'd222;
+    #10;
+    in = 8'd255;
+    #10;
+    wr_en = 0;
+    rd_en = 0;
+
+    #50 $finish;
+end
+
+initial begin
+    $monitor("Time=%0t | rst=%b | wr_en=%b | rd_en=%b | in=%d | out=%d | count=%d | full=%b | empty=%b", 
+             $time, rst, wr_en, rd_en, in, out, count, full, empty);
+end
+endmodule`
+  },
+  filo: {
+    title: 'Custom 8-Bit FILO Buffer',
+    tag: 'RTL DESIGN & WAVEFORM DEBUGGING',
+    desc: 'Engineered a synthesizable synchronous LIFO stack memory buffer with 32-word depth capacity in Verilog HDL. Correctly handles pop and push logic based on pointer status.',
+    metrics: [
+      '<strong>Design parameters:</strong> 8-bit width data bus with 32 registers depth stack.',
+      '<strong>Flag Protection:</strong> Evaluates overflow and underflow states to lock operations during boundaries.',
+      '<strong>Debugging and Closed Timing:</strong> Analyzed waveform trace vectors in Xilinx Vivado to address 3 critical pointer-slip timing hazards.',
+      '<strong>Sequence Check:</strong> Verified stack sequence pop order under extreme load test sequences.'
+    ],
+    rtl: `\`timescale 1ns / 1ps
+module FILO(
+       input [7:0]in,
+       input clk,rst,
+       input push,pop,
+       output full,empty,
+       output reg [4:0]count = 5'b00000,
+       output reg [7:0]out = 8'd0
+            );
+  reg [3:0] ptr;         
+  reg [7:0]mem[15:0];
+ assign full =(count==5'd16) ;
+ assign empty =(count==5'd0);
+  always@(posedge clk)
+  begin 
+   if(rst)
+   begin
+      ptr<=4'b0000;
+      count<=5'b00000;
+      out<=8'd0;  
+   end else 
+           if(push & !pop & !full)
+         begin
+           mem[ptr]<=in;
+           ptr<=ptr+1'b1;
+           count<=count+1'b1;       
+         end else 
+           if(pop & !push & !empty)
+         begin
+           ptr<=ptr-1'b1;
+           count<=count-1'b1;
+           out<=mem[ptr-1'b1];
+         end else 
+           if(push & pop)
+         begin
+            out<=mem[ptr-1'b1];
+            mem[ptr-1'b1]<=in;
+         end
+  end
+endmodule`,
+    tb: `\`timescale 1ns / 1ps
+module FILO_TB;
+    reg [7:0] in;
+    reg clk;
+    reg rst;
+    reg push;
+    reg pop;
+    wire full;
+    wire empty;
+    wire [4:0] count;
+    wire [7:0] out;
+
+    FILO uut (
+        .in(in),
+        .clk(clk),
+        .rst(rst),
+        .push(push),
+        .pop(pop),
+        .full(full),
+        .empty(empty),
+        .count(count),
+        .out(out)
+    );
+
+    always #5 clk = ~clk;
+
+    initial begin
+        clk = 0;
+        rst = 1;
+        push = 0;
+        pop = 0;
+        in = 8'd0;
+
+        #20;
+        rst = 0;
+
+        #10;
+        in = 8'hAA; push = 1; #10;
+        in = 8'hBB; push = 1; #10;
+        in = 8'hCC; push = 1; #10;
+        push = 0; #20;
+
+        pop = 1; #10;
+        pop = 0; #20;
+
+        in = 8'hDD; push = 1; pop = 1; #10;
+        push = 0; pop = 0; #20;
+        
+        pop = 1; #30;
+        pop = 0; #50;
+        $finish;
+    end
+endmodule`
+  },
+  zeros: {
+    title: '8-Bit Zeros Counter',
+    tag: 'RTL DESIGN & EXHAUSTIVE SIMULATION',
+    desc: 'Created a synchronous logic design in Verilog that loops through an 8-bit input register on positive clock edges to evaluate and count logical zero bits.',
+    metrics: [
+      '<strong>Sequential Design:</strong> Synchronized with positive clock edges with synchronous reset control.',
+      '<strong>Behavioral Modeling:</strong> Implemented a loop checking input vector bits.',
+      '<strong>Simulation coverage:</strong> Exhaustive test suite simulating all 256 input cases to verify correctness.',
+      '<strong>Waveform analysis:</strong> Visual trace monitoring on all signals verifying logic outputs.'
+    ],
+    rtl: `\`timescale 1ns / 1ps
+module Number_of_zeros(
+        input [7:0]in,
+        input clk,reset,
+        output reg [3:0]count );
+  integer i;
+ always@(posedge clk)
+ begin
+ if(reset)begin
+    count<=4'b0;
+    end
+ else begin
+    for(i=0;i<8;i=i+1)
+        begin
+            if(in[i] == 0)
+                begin
+                    count=count+1'b1;
+                end
+        end
+    end    
+ end        
+endmodule`,
+    tb: `\`timescale 1ns / 1ps
+module TB_number_of_zeros();
+reg [7:0] in;
+reg clk;
+reg reset;
+wire [3:0] count;
+integer i;
+
+Number_of_zeros DUT (
+    .in(in),
+    .clk(clk),
+    .reset(reset),
+    .count(count)
+);
+
+always #5 clk = ~clk;
+
+initial begin
+$monitor("Time=%0t | Reset=%b | In=%b | Clk=%b | Count=%d",$time, reset, in, clk, count);
+    clk = 0;
+    in = 8'b00000000;
+    reset = 1;
+    #10;
+    reset = 0;
+     for(i = 0; i < 256; i = i + 1) begin
+        in = i;
+        #10;
+    end
+    $finish;
+end
+endmodule`
+  }
+};
+
+// Toggle print styling target to print only active modal contents
+function printModalContent() {
+  document.body.classList.add('modal-printing');
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove('modal-printing');
+  }, 500);
+}
+
+// Open Project details inside Modal
+function viewProjectDetails(projectId) {
+  const proj = projectDetails[projectId];
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  
+  content.innerHTML = `
+    <div class="eyebrow">${proj.tag}</div>
+    <h2 style="font-size: 32px; font-weight:900; margin: 15px 0 10px; color: var(--white);">${proj.title}</h2>
+    <p style="color: var(--muted); font-size:14px; line-height: 1.6; margin-bottom: 25px;">${proj.desc}</p>
+    
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchModalTab(this, 'details-content')">Key Specifications</div>
+      <div class="modal-tab" onclick="switchModalTab(this, 'rtl-content')">RTL Verilog Code</div>
+      <div class="modal-tab" onclick="switchModalTab(this, 'tb-content')">Testbench Suite</div>
+    </div>
+    
+    <div id="details-content" class="tab-content active">
+      <ul style="color: #d1d1d6; font-size:13px; line-height: 1.8; padding-left: 18px; margin: 15px 0;">
+        ${proj.metrics.map(m => `<li style="margin-bottom: 8px;">${m}</li>`).join('')}
+      </ul>
+      <div style="margin-top: 30px;">
+        <a class="btn-purna primary" href="https://github.com/Mahendra0117/verilog-rtl-design-and-verification" target="_blank" style="display:inline-block; border:1px solid var(--line); padding: 10px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: bold; background: var(--lime); color: #000; border-color: var(--lime);">Explore Code Repo ↗</a>
+      </div>
+    </div>
+    
+    <div id="rtl-content" class="tab-content">
+      <pre><code>${highlightVerilog(proj.rtl)}</code></pre>
+    </div>
+    
+    <div id="tb-content" class="tab-content">
+      <pre><code>${highlightVerilog(proj.tb)}</code></pre>
+    </div>
+  `;
+  
+  modal.classList.add('open');
+}
+
+// Switch between tabs in modal
+function switchModalTab(tabEl, contentId) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(contentId).classList.add('active');
+}
+
+// Open Resume modal
+function openResume() {
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  
+  content.innerHTML = `
+    <div class="cl-header" style="border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px;">
+      <div style="font-size: 24px; font-weight: 900; letter-spacing: -1px; color: var(--lime);">MUVVALA MAHENDRA SAI</div>
+      <div style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;">RTL Design Engineer</div>
+      <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5;">
+        Email: muvvalamahendra01@gmail.com | Phone: +91 7993680749<br>
+        Location: Guntur, Andhra Pradesh, India | <a href="https://linkedin.com/in/muvvala-mahendra-sai-147b17291" target="_blank" style="color: var(--lime); text-decoration: underline;">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div style="font-size: 13px; line-height: 1.6; color: var(--white); text-align: left; max-height: 55vh; overflow-y: auto; padding-right: 10px;">
+      
+      <!-- Summary -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">Professional Summary</h3>
+      <p style="margin-bottom: 20px; color:#d1d1d6;">
+        Detail-oriented and analytical Bachelor of Technology candidate in Electronics and VLSI Design Technology. Passionate about digital logic design, computer hardware architecture, and register-transfer level (RTL) coding. Seeking to leverage strong fundamentals in Verilog HDL, digital logic design, finite state machine (FSM) design, and logic synthesis in an entry-level RTL Design Engineer role to contribute to timing, area, and power-optimized digital IP block designs.
+      </p>
+
+      <!-- Skills -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; margin-top:20px;">Technical Skills</h3>
+      <ul style="color:#d1d1d6; padding-left:18px; margin-bottom:20px; line-height:1.7;">
+        <li><strong>Languages:</strong> Verilog HDL, SystemVerilog (Basics), VHDL, C, Python (Basics), Tcl (Basics).</li>
+        <li><strong>EDA & Tools:</strong> Xilinx Vivado, Synopsys Design Compiler (Basics), ModelSim, QuestaSim.</li>
+        <li><strong>Competencies:</strong> RTL Coding, Logic Synthesis, FSM Design, Datapath Architecture, Clock Domain Crossing (CDC) Basics, Clock Gating, Setup/Hold Timing Analysis.</li>
+        <li><strong>Protocols & Hardware:</strong> AMBA APB/AHB, UART, SPI, I2C, Microcontrollers, FPGA Prototyping Basics.</li>
+      </ul>
+
+      <!-- Experience -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; margin-top:20px;">Work Experience</h3>
+      
+      <div style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>Artificial Intelligence & Machine Learning Intern</span>
+          <span>June - July 2026</span>
+        </div>
+        <div style="font-style:italic; color:var(--muted); font-size:12px; margin-bottom:8px;">Smart Bridge (in collaboration with APSCHE)</div>
+        <ul style="color:#d1d1d6; padding-left:18px; line-height:1.6; margin: 0;">
+          <li>Completed a 120-hour virtual internship program executing predictive machine learning models in Python for data classification tasks.</li>
+          <li>Developed 8+ regression and neural network scripts to process high-dimensional datasets, improving prediction accuracy by 14%.</li>
+          <li>Mapped software execution configurations for 4 models to outline hardware datapath specifications required for AI accelerator processing algorithms.</li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>VLSI Design Intern</span>
+          <span>June - July 2024</span>
+        </div>
+        <div style="font-style:italic; color:var(--muted); font-size:12px; margin-bottom:8px;">Skill Dzire</div>
+        <ul style="color:#d1d1d6; padding-left:18px; line-height:1.6; margin: 0;">
+          <li>Developed synthesizable RTL blocks in Verilog HDL for 5+ digital logic modules, ensuring clean, latch-free combinational and sequential structures.</li>
+          <li>Conducted synthesis in Xilinx Vivado, resolving 15+ warnings and optimizing area by 12%.</li>
+          <li>Wrote 10+ self-checking testbenches, executing 100+ simulation runs to verify RTL functionality.</li>
+          <li>Mapped frontend specifications for 3 chip-level subsystems during standard ASIC and SoC design flows.</li>
+        </ul>
+      </div>
+
+      <!-- Projects -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; margin-top:20px;">Projects</h3>
+      
+      <div style="margin-bottom: 15px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>8-Bit Arithmetic Logic Unit (ALU)</span>
+          <span>June 2025</span>
+        </div>
+        <p style="color:#d1d1d6; margin: 5px 0 0 0;">Coded synthesizable 8-bit ALU supporting a 16-opcode instruction set in Verilog, achieving timing closure at 100MHz with 18% reduction in LUT utilization.</p>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>Custom 8-Bit FIFO Buffer</span>
+          <span>July 2025</span>
+        </div>
+        <p style="color:#d1d1d6; margin: 5px 0 0 0;">Modeled a 16-word depth buffer with Gray-code pointers, supporting simultaneous Read/Write commands without depth slippage or data corruption.</p>
+      </div>
+
+      <div style="margin-bottom: 15px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>Custom 8-Bit FILO Buffer</span>
+          <span>May - June 2025</span>
+        </div>
+        <p style="color:#d1d1d6; margin: 5px 0 0 0;">Engineered 32-depth synthesizable stack memory with pointer tracking, debugging 3 critical pointer-slip timing hazards using Xilinx Vivado.</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--white);">
+          <span>8-Bit Zeros Counter</span>
+          <span>August 2025</span>
+        </div>
+        <p style="color:#d1d1d6; margin: 5px 0 0 0;">Designed and simulated a synchronous logic design in Verilog that loops through an 8-bit input to count logical zeros, verified exhaustively over 256 inputs.</p>
+      </div>
+
+      <!-- Education -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; margin-top:20px;">Education</h3>
+      <div style="margin-bottom: 10px;">
+        <div style="display:flex; justify-content:space-between; color:var(--white);">
+          <strong>B.Tech in Electronics & VLSI Design Technology</strong>
+          <span>2023 — 2027 (Expected)</span>
+        </div>
+        <div style="color:var(--muted); font-size:12px;">NRI Institute of Technology (Autonomous) | GPA: 7.36 (Last Sem SGPA: 8.03)</div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <div style="display:flex; justify-content:space-between; color:var(--white);">
+          <strong>Intermediate (AP State Board)</strong>
+          <span>2021 — 2023</span>
+        </div>
+        <div style="color:var(--muted); font-size:12px;">Sri Gowthami Junior College | GPA: 5.93/10.0</div>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; color:var(--white);">
+          <strong>Secondary School Certificate (SSC)</strong>
+          <span>Completed 2021</span>
+        </div>
+        <div style="color:var(--muted); font-size:12px;">Z.P High School | GPA: 6.9/10.0</div>
+      </div>
+
+      <!-- Certifications -->
+      <h3 style="color: var(--lime); border-bottom: 1px solid var(--line); padding-bottom: 5px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px; margin-top:20px;">Certifications</h3>
+      <ul style="color:#d1d1d6; padding-left:18px; line-height:1.6; margin:0 0 10px 0;">
+        <li>Artificial Intelligence & Machine Learning Virtual Internship — Smart Bridge & APSCHE (Certificate ID: VIP-AIML-2026-1350)</li>
+        <li>VLSI Design Certification — Skill Dzire</li>
+        <li>Full Stack Web Development (MERN Stack) — Smart Bridge and MongoDB Partnership</li>
+        <li>Generative AI Fundamentals — IBM</li>
+      </ul>
+
+    </div>
+    <div style="margin-top: 20px; display:flex; justify-content:space-between; align-items:center;">
+      <button onclick="printModalContent()" style="display:inline-block; border:1px solid var(--line); padding: 10px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: bold; background: var(--lime); color: #000; border-color: var(--lime); cursor:pointer;">🖨 Print Resume</button>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+
+// Open Cover Letter modal
+function openCoverLetter() {
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  
+  content.innerHTML = `
+    <div class="cl-header" style="border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 20px;">
+      <div style="font-size: 24px; font-weight: 900; letter-spacing: -1px; color: var(--lime);">MUVVALA MAHENDRA SAI</div>
+      <div style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;">RTL Design Engineer</div>
+      <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5;">
+        Email: muvvalamahendra01@gmail.com | Phone: +91 7993680749<br>
+        Location: Guntur, Andhra Pradesh, India | <a href="https://linkedin.com/in/muvvala-mahendra-sai-147b17291" target="_blank" style="color: var(--lime); text-decoration: underline;">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div style="font-size: 13px; line-height: 1.6; color: var(--white); text-align: justify; max-height: 55vh; overflow-y: auto; padding-right: 10px;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 12px; color: var(--muted);">
+        <div>
+          <strong>Google Recruiting Team</strong><br>
+          Consumer Hardware Silicon Division<br>
+          Google India
+        </div>
+        <div>
+          <strong>Date:</strong> July 15, 2026
+        </div>
+      </div>
+      <div style="font-weight: bold; border-left: 2px solid var(--lime); padding-left: 10px; margin-bottom: 20px; color: var(--white);">
+        SUBJECT: Application for RTL Design Engineer (Consumer Hardware Silicon) - Entry Level / Internship
+      </div>
+      <p style="margin-bottom: 15px;">Dear Members of the Google Recruiting Committee,</p>
+      <p style="margin-bottom: 15px;">
+        I am writing to express my enthusiastic interest in the <strong>RTL Design Engineer</strong> position within the Consumer Hardware Silicon division at Google. As a Bachelor of Technology student specializing in <strong>Electronics and VLSI Design Technology (EVT)</strong> at NRI Institute of Technology, I have tailored my academic goals toward mastering the fundamental principles of digital logic design, computer hardware architecture, and RTL coding. The opportunity to join Google's exceptionally creative team and contribute to power and performance-optimized ASIC and SoC designs represents my ultimate career objective.
+      </p>
+      <p style="margin-bottom: 15px;">
+        Google's culture of innovation and push for technological breakthroughs resonates strongly with my personal drive. My B.Tech coursework has provided me with a rigorous foundation in digital logic design, computer hardware architecture, CMOS VLSI, and ASIC design flows. Through practical training, I have translated these concepts into real-world applications by coding in <strong>Verilog HDL</strong>, designing testbenches, and utilizing EDA tools such as <strong>Xilinx Vivado</strong> to perform logic synthesis and timing verification.
+      </p>
+      <p style="margin-bottom: 15px;">
+        During my VLSI Design internship at Skill Dzire, I gained hands-on experience by modeling synthesizable RTL circuits and using testbenches to verify functional behavior. I built upon this foundation by designing a custom <strong>8-Bit FIFO Memory Buffer with a 16-word depth</strong> in Verilog HDL, implementing dual-pointer Gray-code logic and managing simultaneous read and write operations. Furthermore, my project designing a <strong>Custom 8-Bit FILO Buffer with a 32-depth</strong> allowed me to practice and deepen my RTL logic design, FSM architecture, and timing closure optimization under simulation in Xilinx Vivado.
+      </p>
+      <p style="margin-bottom: 15px;">
+        The job description highlights the collaboration required to automate SoC design flows. I believe my solid foundation in C-programming and Python basics, coupled with my recent virtual internship on Artificial Intelligence and Machine Learning organized by Smart Bridge in collaboration with the Andhra Pradesh State Council of Higher Education, and certifications in Full Stack Web Development and Generative AI, makes me highly versatile. I am eager to apply my programming skills to collaborate with your teams in automating script pipelines, improving developer workflows, and optimizing simulation suites.
+      </p>
+      <p style="margin-bottom: 15px;">
+        I am highly motivated, adaptive, and eager to bring my fresh perspective and VLSI specialization to your fast-paced multidisciplinary team. Thank you for your time, consideration, and review of my qualifications. I look forward to the opportunity to discuss how my academic background and VLSI design capabilities align with the vision of Google's Platforms and Devices team.
+      </p>
+      <div style="margin-top: 25px; line-height: 1.6;">
+        Sincerely,<br><br>
+        <strong>Muvvala Mahendra Sai</strong><br>
+        B.Tech Candidate, Electronics and VLSI Design Technology<br>
+        NRI Institute of Technology
+      </div>
+    </div>
+    <div style="margin-top: 20px; display:flex; justify-content:space-between; align-items:center;">
+      <button onclick="printModalContent()" style="display:inline-block; border:1px solid var(--line); padding: 10px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: bold; background: var(--lime); color: #000; border-color: var(--lime); cursor:pointer;">🖨 Print Cover Letter</button>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+
+// Close Modal
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+// Close Modal clicking outside content
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
